@@ -1,6 +1,6 @@
 ## openapi-ts string literal enums openapi reproduction
 
-reproducing an issue around ts string literal enums not preserving c# <summary> comments properly via swagger reflection via https://github.com/hey-api/openapi-ts
+reproducing an issue around ts string literal enums not preserving c# comments on enums properly via swagger reflection via https://github.com/hey-api/openapi-ts
 
 
 
