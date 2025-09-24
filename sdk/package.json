@@ -1,0 +1,16 @@
+{
+  "dependencies": {
+    "@hey-api/openapi-ts": "0.84.2",
+    "axios": "^1.7.9",
+    "eslint": "^9.36.0",
+    "prettier": "^3.6.2",
+    "zod": "4.1.11"
+  },
+  "devDependencies": {
+    "cross-env": "^10.0.0",
+    "typescript": "5.7.3"
+  },
+  "scripts": {
+    "generate:pets": "cross-env bunx @hey-api/openapi-ts --file openapi-ts.pet.config.ts"
+  }
+}

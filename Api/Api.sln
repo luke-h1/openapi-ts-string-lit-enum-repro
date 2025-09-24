@@ -1,0 +1,16 @@
+﻿
+Microsoft Visual Studio Solution File, Format Version 12.00
+Project("{FAE04EC0-301F-11D3-BF4B-00C04F79EFBC}") = "Api", "Api.csproj", "{DF408EB5-2C20-4141-8C80-FAA993B68661}"
+EndProject
+Global
+	GlobalSection(SolutionConfigurationPlatforms) = preSolution
+		Debug|Any CPU = Debug|Any CPU
+		Release|Any CPU = Release|Any CPU
+	EndGlobalSection
+	GlobalSection(ProjectConfigurationPlatforms) = postSolution
+		{DF408EB5-2C20-4141-8C80-FAA993B68661}.Debug|Any CPU.ActiveCfg = Debug|Any CPU
+		{DF408EB5-2C20-4141-8C80-FAA993B68661}.Debug|Any CPU.Build.0 = Debug|Any CPU
+		{DF408EB5-2C20-4141-8C80-FAA993B68661}.Release|Any CPU.ActiveCfg = Release|Any CPU
+		{DF408EB5-2C20-4141-8C80-FAA993B68661}.Release|Any CPU.Build.0 = Release|Any CPU
+	EndGlobalSection
+EndGlobal

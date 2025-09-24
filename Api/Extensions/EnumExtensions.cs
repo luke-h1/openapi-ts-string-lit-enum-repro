@@ -1,0 +1,60 @@
+namespace Api.Extensions;
+
+
+[AttributeUsage(AttributeTargets.Field)]
+public class EnumLabelValueAttribute : Attribute
+{
+    public string Label { get; }
+    public string Value { get; }
+
+    public EnumLabelValueAttribute(string label, string value)
+    {
+        Label = label;
+        Value = value;
+    }
+        
+    public EnumLabelValueAttribute(string label)
+    {
+        Label = label;
+    }
+}
+
+public static class EnumExtensions
+{
+    public static string GetEnumLabel(this Enum enumValue)
+    {
+        return GetEnumLabelValueAttribute(enumValue)?.Label ?? enumValue.ToString();
+    }
+
+    public static string GetEnumValue(this Enum enumValue)
+    {
+        return GetEnumLabelValueAttribute(enumValue)?.Value ?? enumValue.ToString();
+    }
+
+    private static TAttribute? GetEnumAttribute<TAttribute>(this Enum enumValue) where TAttribute : Attribute
+    {
+        var memberInfo = enumValue.GetType().GetMember(enumValue.ToString());
+
+        return memberInfo[0].GetCustomAttributes(typeof(TAttribute), false)
+            .OfType<TAttribute>()
+            .FirstOrDefault();
+    }
+
+    private static EnumLabelValueAttribute GetEnumLabelValueAttribute(this Enum enumValue)
+    {
+        return enumValue.GetEnumAttribute<EnumLabelValueAttribute>();
+    }
+
+
+    public static List<EnumValue> GetValues<T>() where T : Enum
+    {
+        return (from object itemType in Enum.GetValues(typeof(T))
+            select new EnumValue { Name = Enum.GetName(typeof(T), itemType), Value = (int)itemType }).ToList();
+    }
+
+    public class EnumValue
+    {
+        public string Name { get; set; }
+        public int Value { get; set; }
+    }
+}
